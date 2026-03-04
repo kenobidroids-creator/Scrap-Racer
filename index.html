@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SCRAP RACER</title>
+
+    <!-- Pixel font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Inline critical: prevent flash of unstyled content */
+        body { background:#000; }
+        #overlay { display:flex; }
+    </style>
+</head>
+<body>
+
+    <!-- Game canvas (full-screen, behind overlay) -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- UI overlay — menus, HUD, countdown, results -->
+    <div id="overlay"></div>
+
+    <!-- ── Scripts: load order matters (no ES modules — works with file://) ── -->
+
+    <!-- 1. Constants & data -->
+    <script src="js/config.js"></script>
+    <script src="js/tracks.js"></script>
+
+    <!-- 2. Core systems (no dependencies on each other) -->
+    <script src="js/particles.js"></script>
+    <script src="js/physics.js"></script>
+
+    <!-- 3. Entities (depends on CONFIG, Physics, ParticleSystem) -->
+    <script src="js/car.js"></script>
+
+    <!-- 4. Input (depends on Physics) -->
+    <script src="js/input.js"></script>
+
+    <!-- 5. AI (depends on Car, Physics, CONFIG) -->
+    <script src="js/ai.js"></script>
+
+    <!-- 6. Weapons (depends on Physics, ParticleSystem, CONFIG) -->
+    <script src="js/weapons.js"></script>
+
+    <!-- 7. Rendering (depends on all above) -->
+    <script src="js/renderer.js"></script>
+
+    <!-- 8. UI (depends on CONFIG, TRACKS, Game state) -->
+    <script src="js/ui.js"></script>
+
+    <!-- 9. Game loop (orchestrates everything, boots on DOMContentLoaded) -->
+    <script src="js/game.js"></script>
+
+</body>
+</html>

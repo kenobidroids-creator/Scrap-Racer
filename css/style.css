@@ -1,0 +1,384 @@
+/* ─── Reset & Base ─────────────────────────────────────────────────────────── */
+/* Press Start 2P font is loaded via <link> in index.html */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    overflow: hidden;
+    touch-action: none;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    color: #fff;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+canvas {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* ─── Overlay ──────────────────────────────────────────────────────────────── */
+#overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.82);
+    z-index: 100;
+    backdrop-filter: blur(2px);
+}
+
+/* ─── Menu Box ──────────────────────────────────────────────────────────────── */
+.menu-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 36px 40px;
+    background: rgba(10,10,20,0.95);
+    border: 2px solid #00ccff44;
+    box-shadow: 0 0 40px #00ccff22, inset 0 0 60px rgba(0,0,0,0.5);
+    max-width: 92vw;
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.menu-box.wide {
+    width: min(800px, 95vw);
+}
+
+/* ─── Logo ──────────────────────────────────────────────────────────────────── */
+.logo {
+    font-size: clamp(28px, 6vw, 52px);
+    line-height: 1.2;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 0 0 30px #00ccff, 0 4px 0 #003344;
+    letter-spacing: 4px;
+}
+
+.logo-accent {
+    color: #00ccff;
+    text-shadow: 0 0 20px #00ccff, 0 0 40px #00ccff88;
+}
+
+.logo-sub {
+    font-size: 9px;
+    color: #ff8800;
+    letter-spacing: 6px;
+    margin-top: -6px;
+}
+
+.menu-sep {
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00ccff55, transparent);
+    margin: 4px 0;
+}
+
+/* ─── Buttons ───────────────────────────────────────────────────────────────── */
+.btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    padding: 14px 28px;
+    background: rgba(255,255,255,0.06);
+    color: #aaa;
+    border: 1px solid #444;
+    cursor: pointer;
+    transition: all 0.12s;
+    letter-spacing: 1px;
+    min-width: 180px;
+    text-align: center;
+}
+
+.btn:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: #00ccff66;
+    color: #00ccff;
+    box-shadow: 0 0 12px #00ccff33;
+}
+
+.btn:active {
+    transform: translateY(2px);
+}
+
+.btn-primary {
+    background: #00ccff22;
+    color: #00ccff;
+    border-color: #00ccff88;
+    box-shadow: 0 0 16px #00ccff44;
+}
+
+.btn-primary:hover {
+    background: #00ccff44;
+    box-shadow: 0 0 24px #00ccff66;
+}
+
+.btn-back {
+    font-size: 9px;
+    padding: 10px 20px;
+    min-width: 120px;
+    margin-top: 4px;
+    color: #666;
+    border-color: #333;
+}
+
+.btn-sm {
+    font-size: 8px;
+    padding: 8px 14px;
+    min-width: auto;
+}
+
+.btn-buy {
+    color: #22dd66;
+    border-color: #22dd6688;
+    background: #22dd6611;
+}
+
+.btn-buy:hover {
+    background: #22dd6633;
+    box-shadow: 0 0 10px #22dd6644;
+}
+
+.btn-locked {
+    color: #555;
+    border-color: #333;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ─── Cash display ──────────────────────────────────────────────────────────── */
+.cash-display {
+    font-size: 10px;
+    color: #22dd66;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px #22dd6688;
+}
+
+/* ─── Track Select ──────────────────────────────────────────────────────────── */
+.screen-title {
+    font-size: 14px;
+    color: #00ccff;
+    text-shadow: 0 0 20px #00ccff88;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+}
+
+.track-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+.track-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid #333;
+    transition: border-color 0.15s;
+}
+
+.track-card:hover {
+    border-color: #00ccff55;
+}
+
+.track-name {
+    font-size: 10px;
+    color: #ff8800;
+    letter-spacing: 2px;
+}
+
+.track-desc {
+    font-size: 7px;
+    color: #666;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.track-info {
+    display: flex;
+    gap: 12px;
+    font-size: 7px;
+    color: #00ccff88;
+}
+
+/* ─── Garage ─────────────────────────────────────────────────────────────────── */
+.section-label {
+    font-size: 8px;
+    color: #555;
+    letter-spacing: 3px;
+    width: 100%;
+    border-bottom: 1px solid #222;
+    padding-bottom: 4px;
+    margin-top: 4px;
+}
+
+.upg-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.upg-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid #222;
+}
+
+.upg-label {
+    font-size: 8px;
+    color: #00ccff;
+    min-width: 80px;
+    letter-spacing: 1px;
+}
+
+.upg-pips {
+    display: flex;
+    gap: 5px;
+}
+
+.pip {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #444;
+    background: #1a1a1a;
+}
+
+.pip.pip-on {
+    background: #00ccff;
+    border-color: #00ccff;
+    box-shadow: 0 0 6px #00ccff88;
+}
+
+.upg-desc {
+    font-size: 7px;
+    color: #666;
+    flex: 1;
+}
+
+.maxed {
+    font-size: 7px;
+    color: #ff8800;
+    letter-spacing: 1px;
+}
+
+.veh-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.veh-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid #333;
+}
+
+.veh-card.veh-selected {
+    border-color: #00ccff88;
+    background: rgba(0,204,255,0.05);
+}
+
+.veh-name {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.veh-desc {
+    font-size: 7px;
+    color: #555;
+    text-align: center;
+}
+
+.veh-badge {
+    font-size: 7px;
+    color: #22dd66;
+    letter-spacing: 1px;
+}
+
+/* ─── Countdown ──────────────────────────────────────────────────────────────── */
+.countdown {
+    font-size: clamp(60px, 15vw, 120px);
+    color: #fff;
+    text-shadow: 0 0 40px #00ccff, 0 8px 0 #003344;
+    animation: countPop 0.3s ease-out;
+}
+
+.countdown.go {
+    color: #22dd66;
+    text-shadow: 0 0 40px #22dd66;
+    font-size: clamp(40px, 10vw, 80px);
+}
+
+@keyframes countPop {
+    from { transform: scale(1.5); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+/* ─── Race Result ────────────────────────────────────────────────────────────── */
+.result-title {
+    font-size: clamp(18px, 4vw, 32px);
+    letter-spacing: 3px;
+}
+
+.result-title.won  { color: #22dd66; text-shadow: 0 0 30px #22dd6688; }
+.result-title.lost { color: #ff3300; text-shadow: 0 0 30px #ff330088; }
+
+.result-sub {
+    font-size: 9px;
+    color: #888;
+    letter-spacing: 2px;
+}
+
+.result-stat {
+    font-size: 10px;
+    color: #aaa;
+}
+
+.result-cash {
+    font-size: 12px;
+    color: #22dd66;
+    text-shadow: 0 0 16px #22dd6688;
+}
+
+/* ─── Controls hint ──────────────────────────────────────────────────────────── */
+.controls-hint {
+    font-size: 6px;
+    color: #444;
+    letter-spacing: 1px;
+    text-align: center;
+    max-width: 260px;
+}
+
+/* ─── UI elements on canvas ──────────────────────────────────────────────────── */
+#ui {
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* ─── Scrollbar (for tall menus) ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #00ccff44; }
